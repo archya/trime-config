@@ -4,9 +4,7 @@
 > 这是个人自用配置的公开备份，**不是 TRIME 官方发布**，也不是小鹤音形的官方配置。
 > 遇到问题请在本仓库提 issue，不要去上游仓库报。
 
-本仓库包含两部分内容：一份同文输入法主题，一份基于小鹤音形的码表方案。
-
-> **本仓库不包含词库**，原因见文末「关于词库」。方案的词库需要你自己准备。
+本仓库包含三部分内容：一份同文输入法主题、一份基于小鹤音形的码表方案，以及配套码表。
 
 ## 目录
 
@@ -15,6 +13,7 @@
 | `theme/custom.trime.yaml` | 同文输入法主题（键盘布局、配色、按键行为） |
 | `schema/xiaohe_yinxing.schema.yaml` | 小鹤音形码表方案（26 键，最长 4 码，四码唯一自动上屏） |
 | `schema/default.custom.yaml` | 指定启用上述方案 |
+| `dict/xiaohe_yinxing.dict.yaml` | 配套码表，68,376 行（详见「关于码表」） |
 
 ## 环境要求
 
@@ -31,7 +30,7 @@
 
    `<包名>` 视你装的版本而定，如 `com.osfans.trime` 或 `com.osfans.trime.debug`。
 
-2. 把 `schema/` 下的两个文件放进同一目录。**另外还需要一份 `xiaohe_yinxing.dict.yaml` 词库**，否则方案无法编译。
+2. 把 `schema/` 下的两个文件、以及 `dict/xiaohe_yinxing.dict.yaml` 放进同一目录。缺了码表，方案无法编译。
 3. 在 TRIME 设置里执行「部署」，或在输入法界面点「部署」按钮。
 4. 部署完成后在「方案」里会看到「小鹤音形」；主题在「主题」里选「自定义」。
 
@@ -47,7 +46,7 @@
 
 > 如果你用的是官方版 TRIME，`undo_commit` / `redo_commit` 这两个命令可能不存在，对应按键会没有反应，其余功能不受影响。
 
-## 关于词库
+## 关于码表
 
 `xiaohe_yinxing.schema.yaml` 里声明了：
 
@@ -57,38 +56,43 @@ translator:
   prism: xiaohe_yinxing
 ```
 
-也就是说它需要同目录下有一个 `xiaohe_yinxing.dict.yaml`。**这个文件本仓库不提供**，原因是：
+配套码表是 `dict/xiaohe_yinxing.dict.yaml`，直接用即可。
 
-小鹤音形的官方词库与原始配置文件版权所有，官方在最终用户许可协议中明确「只授予使用许可，而非出售」，并对反向工程、反编译、反汇编作出限制；社区里流传的整理版码表大多标注为 **BY-NC**（禁止商业使用）。码表属于受版权保护的数据库内容，**原样上传公开仓库属于再分发，存在版权风险**。
+**来源说明（重要）**：这份码表的词条取自作者本人日常使用的**搜狗文本词库导出结果**，编码由作者按小鹤音形规则**逐条自行整理**（原始文件是「编码<TAB>词语」，已转成 Rime 的「词语<TAB>编码<TAB>权重」）。
 
-想用这个方案，有两条路：
+也就是说：**它不是从小鹤音形官方词库反向导出的，也没有使用官方的原始配置文件。** 编码规则（双拼键位、形码取码顺序）属于公开的输入法原理，具体到每个词的编码是依规则推导出的结果，作者在此独立完成。
 
-1. **从官方或你已有的合法副本自行获取**。小鹤音形官网: <https://flypy.com>。把得到的词库命名为 `xiaohe_yinxing.dict.yaml`，`name` 字段保持 `xiaohe_yinxing`，放进 `rime/` 目录即可。
-2. **自己整理码表**。Rime 词库格式很简单，每行 `字词<TAB>编码<TAB>权重`，文件头如下：
+规模：
 
-   ```yaml
-   # Rime dictionary
-   ---
-   name: xiaohe_yinxing
-   version: "1.0"
-   sort: by_weight
-   use_preset_vocabulary: false
-   columns:
-     - text
-     - code
-     - weight
-   ...
-   ```
+| 项 | 数值 |
+|---|---|
+| 总行数 | 68,376 |
+| 唯一词 | 61,752 |
+| 唯一编码 | 64,002 |
+| 文件大小 | 约 1.11 MB |
+| 权重 | 9～19（按常用度分层，非字频统计） |
 
-   本方案按「单字＝双拼音码 2 码＋形码 2 码、词组取各字首码」取码，也支持 1～3 码简码，你在自己整理时按同样规则编码即可。
+码表覆盖单字、常用词组与成语谚语，最长条目 11 字（如「压死骆驼的最后一根稻草」）。一字多码（多音、多形）是正常现象，例如同一个字可能同时有音码与简码。
 
-社区里的开源实现可参考：<https://github.com/amorphobia/openfly>（注意其整理词库标注为 BY-NC，代码为 MIT）。
+**如果你想换成自己的码表**：把文件命名成 `xiaohe_yinxing.dict.yaml`、`name` 字段保持 `xiaohe_yinxing` 放进 `rime/` 目录，重新部署即可。Rime 词库格式很朴素，每行 `词语<TAB>编码<TAB>权重`，文件头如下：
+
+```yaml
+# Rime dictionary
+---
+name: xiaohe_yinxing
+version: "1.0"
+sort: by_weight
+...
+```
+
+社区里另有开源实现可参考：<https://github.com/amorphobia/openfly>（其整理词库标注 BY-NC，程序代码为 MIT）。
 
 ## 版权与许可
 
-- 本仓库以 **GPL-3.0-or-later** 发布，见 `LICENSE`。
+- `theme/` 与 `schema/` 以 **GPL-3.0-or-later** 发布，见 `LICENSE`。
+- `dict/xiaohe_yinxing.dict.yaml` 以 **CC BY 4.0** 发布：可自由使用、修改、再分发，保留文件头的来源说明即可。
 - `theme/custom.trime.yaml` 源自 Rime 社区的同文输入法主题（文件头保留了 `SPDX-FileCopyrightText: 2015-2024 Rime community` 与 GPL 声明），并在此基础上修改，原作者标注为「风花絮」，键盘布局部分标注为「暖暖」。**这些署名均已保留，请勿删除。**
-- `schema/xiaohe_yinxing.schema.yaml` 由本仓库作者编写（方案结构、取码规则与引擎配置），同样以 GPL-3.0-or-later 发布。
-- 「小鹤音形」「小鹤双拼」是各自的商标与著作权作品，本仓库与官方无任何关联。
+- `schema/xiaohe_yinxing.schema.yaml` 与 `dict/` 下的码表由本仓库作者整理。
+- 「小鹤音形」「小鹤双拼」是各自的商标与著作权作品，本仓库与官方无任何关联；如果你需要官方词库，请自行前往 <https://flypy.com> 获取。
 
-如果你要再分发本仓库或其中的文件，请一并保留上述署名与 `LICENSE`。
+如果你要再分发本仓库或其中的文件，请一并保留上述署名、`LICENSE` 与码表头部的来源说明。
