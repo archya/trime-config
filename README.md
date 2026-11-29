@@ -42,7 +42,7 @@
 - **空格键分段操作**：点击上屏空格；左滑光标左移、上划撤销；右滑光标右移（中文态）或上屏空格（英文态），上划重做。
 - **英文态独立键位**：用 `ascii:`、`ascii_swipe_left/right/up`、`ascii_label_symbol` 给同一个键在英文态绑定不同的动作与标签，解决切换中英后键位不跟随的问题。
 - **底部固定栏等宽铺满**，文字标签随键宽缩放。
-- **撤销/重做按键**：`undo_commit`、`redo_commit`（需要输入法端支持这两个命令，本仓库配套的分支已实现）。
+- **撤销/重做按键**：`undo_commit`、`redo_commit`（需要输入法端支持这两个命令，配套的输入法分支见 <https://github.com/archya/trime/tree/personal>）。
 - 中文态标点按半角宽度输入，配合输入法端的 `ascii_punct` 校准。
 
 > 如果你用的是官方版 TRIME，`undo_commit` / `redo_commit` 这两个命令可能不存在，对应按键会没有反应，其余功能不受影响。
