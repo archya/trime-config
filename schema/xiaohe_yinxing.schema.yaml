@@ -1,0 +1,168 @@
+# Rime schema
+# encoding: utf-8
+#
+# 小鹤音形 · Trime / 小狼毫 / 鼠须管 通用方案
+# 词库：xiaohe_yinxing.dict.yaml（68372 条，由用户提供的小狼毫码表整理）
+#
+# 编码说明（码表内已固化为字符串，方案只负责取码、候选与上屏）：
+#   单字：音码 2（小鹤双拼）+ 形码 2，例：按 anui、走 zztr、时 ui…
+#         另有 1~3 码简码，例：在 z、走 zz、自尊心 zzx
+#   词组：2 字词取两字音码各 2 码（走运 zzyy）；3 字词 zzxi 类；4 字词取四字首码（自在逍遥 zzxy）
+#
+# 行为：最长 4 码；满 4 码且唯一候选时自动上屏（auto_select）；1~3 码逐键提示简码与词组。
+---
+schema:
+  schema_id: xiaohe_yinxing
+  name: 小鹤音形
+  version: "1.0"
+  author:
+    - 由 xiaohe_yinxing.dict.yaml 生成
+  description: |
+    小鹤音形码表方案（26 键，最长 4 码）。
+    单字 13934 条（含 5102 条 1~3 码简码），词组 54438 条。
+    四码唯一自动上屏，支持逐键提示；候选按码表次序，不做用户词频调整。
+
+switches:
+  - name: ascii_mode
+    reset: 0
+    states: [ 中文, 西文 ]
+  - name: full_shape
+    states: [ 半角, 全角 ]
+  - name: ascii_punct
+    states: [ 。，, ．， ]
+
+engine:
+  processors:
+    - ascii_composer
+    - key_binder
+    - speller
+    - punctuator
+    - selector
+    - navigator
+    - express_editor
+  segmentors:
+    - ascii_segmentor
+    - abc_segmentor
+    - punct_segmentor
+    - fallback_segmentor
+  translators:
+    - punct_translator
+    - table_translator
+  filters:
+    - uniquifier
+
+speller:
+  alphabet: 'zyxwvutsrqponmlkjihgfedcba'
+  # 分隔符：空格直接上屏首选，单引号用于手动断码（如 an'ui）
+  delimiter: " '"
+  max_code_length: 4
+  # 满 4 码且只有一个候选时自动上屏（小鹤音形的“四码唯一上屏”）
+  auto_select: true
+
+translator:
+  dictionary: xiaohe_yinxing
+  prism: xiaohe_yinxing
+  # 逐键提示：输入 1~3 码时给出以该码为前缀的简码与词组
+  enable_completion: true
+  # 码表方案不做整句连打，也不做自动造词（码表未内置造词规则）
+  enable_sentence: false
+  enable_encoder: false
+  # 用户词典：选词频次会重排候选（自动调频）—— 按要求关闭，
+  # 关闭后候选顺序完全由码表自身次序/权重决定，不随选词历史变化
+  enable_user_dict: false
+  # 候选右侧显示完整编码提示（便于学习形码）
+  spelling_hints: 4
+
+key_binder:
+  bindings:
+    # 物理键盘：有候选窗口时 ; 选第 2 项、' 选第 3 项（CHG-023）
+    - { when: has_menu, accept: semicolon, send: 2 }
+    - { when: has_menu, accept: apostrophe, send: 3 }
+    # - / = 翻页（逗号、句号留给标点，需要时可用下面两行替换）
+    - { when: has_menu, accept: minus, send: Page_Up }
+    - { when: has_menu, accept: equal, send: Page_Down }
+    - { when: has_menu, accept: bracketleft, send: Page_Up }
+    - { when: has_menu, accept: bracketright, send: Page_Down }
+
+punctuator:
+  # ★ 中文态（ascii_mode=false）走 half_shape 表；英文态 ascii_punct=true → punctuator 直接
+  #   kNoop，标点以半角原样送出。这是 CHG-033 的最终形态：**不再使用 full_shape**。
+  #   原因：librime 的 ConcreteEngine 构造时无条件挂 shape_formatter（engine.cc:590-600），
+  #   full_shape=true 时 commit 阶段 FormatText() 会把所有 ASCII 转全角——空格→U+3000、
+  #   1→１。punctuator 表里写半角空格也没用，出来还会被再转一次（CHG-032 实测证实）。
+  # ★ 两张表都刻意不写空格：未映射 → punctuator 放行 → 上屏普通空格（TRIME 默认行为）。
+  half_shape:
+    "," : { commit: "，" }
+    "." : { commit: "。" }
+    "?" : { commit: "？" }
+    "!" : { commit: "！" }
+    ":" : { commit: "：" }
+    ";" : { commit: "；" }
+    "/" : { commit: "、", alt: [ "/" ] }
+    "\\": { commit: "、" }
+    "(" : { commit: "（" }
+    ")" : { commit: "）" }
+    "[" : { commit: "【" }
+    "]" : { commit: "】" }
+    "{" : { commit: "｛" }
+    "}" : { commit: "｝" }
+    "<" : { commit: "《" }
+    ">" : { commit: "》" }
+    "~" : { commit: "～" }
+    "`" : { commit: "｀" }
+    "^" : { commit: "……" }
+    "_" : { commit: "——" }
+    "-" : { commit: "－" }
+    "|" : [ "·", "｜", "§", "¦" ]
+    "$" : { commit: "￥" }
+    "&" : { commit: "＆" }
+    "*" : { commit: "＊" }
+    "@" : { commit: "＠" }
+    "+" : { commit: "＋" }
+    "=" : { commit: "＝" }
+    "%" : { commit: "％" }
+    "#" : { commit: "＃" }
+    "\"": { pair: [ "“", "”" ] }
+    "'" : { pair: [ "‘", "’" ] }
+  # 仅供工具条「全角/半角」按钮手动切换时使用（程序不再自动设置 full_shape）。
+  full_shape:
+    "," : { commit: "，" }
+    "." : { commit: "。" }
+    "?" : { commit: "？" }
+    "!" : { commit: "！" }
+    ":" : { commit: "：" }
+    ";" : { commit: "；" }
+    "/" : { commit: "、", alt: [ "/" ] }
+    "\\": { commit: "、" }
+    "(" : { commit: "（" }
+    ")" : { commit: "）" }
+    "[" : { commit: "【" }
+    "]" : { commit: "】" }
+    "{" : { commit: "｛" }
+    "}" : { commit: "｝" }
+    "<" : { commit: "《" }
+    ">" : { commit: "》" }
+    "~" : { commit: "～" }
+    "`" : { commit: "｀" }
+    "^" : { commit: "……" }
+    "_" : { commit: "——" }
+    "$" : { commit: "￥" }
+    "&" : { commit: "＆" }
+    "*" : { commit: "＊" }
+    "@" : { commit: "＠" }
+    "+" : { commit: "＋" }
+    "=" : { commit: "＝" }
+    "%" : { commit: "％" }
+    "#" : { commit: "＃" }
+    "\"": { pair: [ "“", "”" ] }
+    "'" : { pair: [ "‘", "’" ] }
+
+ascii_composer:
+  good_old_caps_lock: true
+  switch_key:
+    Shift_L: commit_code
+    Shift_R: commit_code
+    Control_L: noop
+    Control_R: noop
+    Caps_Lock: clear
+    Eisu_toggle: clear

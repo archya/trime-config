@@ -1,0 +1,18 @@
+# 词库与用户数据 —— 一律不入库
+# 第三方码表受版权保护，禁止随本仓库再分发（见 README「关于词库」）
+*.dict.yaml
+*.userdb/*
+*.userdb.txt
+*.reverse.bin
+*.table.bin
+*.prism.bin
+
+# Rime 编译产物（部署时自动生成）
+build/
+*.bin
+
+# 编辑器与系统杂物
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
