@@ -1,0 +1,5 @@
+# Rime 配置统一用 LF。Windows 上 core.autocrlf=true 会把文件改成 CRLF，
+# 虽然 librime 一般能解析，但保持 LF 可以避免 diff 噪声和个别解析器差异。
+* text=auto eol=lf
+*.yaml text eol=lf
+*.md   text eol=lf
