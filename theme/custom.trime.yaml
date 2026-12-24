@@ -1117,7 +1117,7 @@ preset_keyboards:
       - {label_symbol: '菜单', click: Keyboard_number, swipe_up: Menu, width: 12.5, key_back_color: bgn, key_text_color: tgn}
       - {click: Keyboard_bqrw, label_symbol: "简洁", long_click: Color_switch, swipe_down: Color_switch, swipe_up: "{hide_key_symbol}{hide_key_hint}", width: 12.5, key_text_size: "18", key_back_color: bgn, key_text_color: tgn}
       - {click: ',', label: '，', label_symbol: '<>', swipe_up: '<>{Left}', ascii_swipe_up: '[]{Left}', ascii_label_symbol: '[]', key_back_color: bh4, key_text_color: th4}
-      - {label: '空格', label_symbol: '撤销', click: space, swipe_left: "Left", swipe_up: undo_commit, width: 15, key_text_size: "18", key_back_color: bkg, key_text_color: tkg}
+      - {label: '语音', click: VOICE_ASSIST, swipe_left: "Left", swipe_up: undo_commit, width: 15, key_text_size: "18", key_back_color: bkg, key_text_color: tkg}
       - {label: '二选', label_symbol: '重做', click: select_second, ascii: space, swipe_right: "Right", swipe_up: redo_commit, width: 15, key_text_size: "18", key_back_color: bkg, key_text_color: tkg}
       - {label_symbol: '剪贴', click: '.', label: '。', swipe_up: clipboard_window, key_back_color: bh4, key_text_color: th4}
       - {label_symbol: '更多', click: '/', ascii: ascii_backslash, swipe_up: liquid_keyboard_switch , key_text_size: "18", key_back_color: bh4, key_text_color: th4}
@@ -1167,7 +1167,7 @@ preset_keyboards:
       - {label_symbol: '菜单', click: Keyboard_number, swipe_up: Menu, width: 12.5, key_back_color: bgn, key_text_color: tgn}
       - {label_symbol: '主题', click: Keyboard_bqrw, swipe_up: Theme_settings, width: 12.5, key_text_size: "18", key_back_color: bgn, key_text_color: tgn}
       - {click: ',', label: '，', label_symbol: '<>', swipe_up: '<>{Left}', ascii_swipe_up: '[]{Left}', ascii_label_symbol: '[]', key_back_color: bh4, key_text_color: th4}
-      - {label: '空格', label_symbol: '撤销', click: space, swipe_left: "Left", swipe_up: undo_commit, width: 15, key_text_size: "18", key_back_color: bkg, key_text_color: tkg}
+      - {label: '语音', click: VOICE_ASSIST, swipe_left: "Left", swipe_up: undo_commit, width: 15, key_text_size: "18", key_back_color: bkg, key_text_color: tkg}
       - {label: '空格', label_symbol: '重做', click: space, swipe_right: "Right", swipe_up: redo_commit, width: 15, key_text_size: "18", key_back_color: bkg, key_text_color: tkg}
       - {label_symbol: '^_^', click: '.', label: '。', swipe_up: Keyboard_kao, key_back_color: bh4, key_text_color: th4}
       - {label_symbol: '更多', click: space_R2, swipe_up: liquid_keyboard_switch, key_text_size: "18", key_back_color: bh4, key_text_color: th4}
