@@ -10,7 +10,7 @@
 
 | 路径 | 内容 |
 |---|---|
-| `theme/custom.trime.yaml` | 同文输入法主题（键盘布局、配色、按键行为） |
+| `theme/custom.trime.yaml` | 同文输入法主题（键盘布局、配色、按键行为）；`voice` 分支中该主题名称改为「语音录入」 |
 | `schema/xiaohe_yinxing.schema.yaml` | 小鹤音形码表方案（26 键，最长 4 码，四码唯一自动上屏） |
 | `schema/default.custom.yaml` | 指定启用上述方案 |
 | `dict/xiaohe_yinxing.dict.yaml` | 配套码表，68,376 行（详见「关于码表」） |
